@@ -1,33 +1,42 @@
 +++
-date = '2025-02-22T22:51:40-08:00'
+title = "Hi! I am Gurpreet Singh."
+date = 2025-02-23T06:51:40.000Z
 draft = false
-title = 'Hi! I am Gurpreet Singh.'
+description = ""
 
 [[proof]]
-title = 'Software engineer'
-summary = "I craft mobile apps that improve users' lives, and advocate TDD, hermetic automation, CI/CD and functional programming because they make products better and easier to maintain."
-link = '/tags/kotlin/'
-linkLabel = 'Read my Kotlin posts'
+title = "I am a problem solver"
+summary = """
+I find problems worth solving and provide solutions to positively impacts my users' lives. I mostly do this via software.
+
+I advocate for TDD, hermetic automation and functional programming because they help make better product which are easier to maintain and extend."""
+link = ""
+linkLabel = ""
 
 [[proof]]
-title = 'Effective leader'
-summary = "At JobGet I lead cross-functional teams to unify and modernize mobile portfolios after multiple acquisitions. At Gojek I led the Driver Earnings & Experience team."
-link = '/posts/book-notes/radical-candor/'
-linkLabel = 'Read my notes on Radical Candor'
+title = "I work with and help improve teams"
+summary = """
+I have built and led high-trust, cross-functional teams of varying sizes across organizations. Together, we have delivered initiatives that were "sure to overflow into next quarter" and resolved numerous people problems.
+
+I might be the glue person you're missing."""
+link = ""
+linkLabel = ""
 
 [[proof]]
-title = 'Result oriented'
-summary = "I deliver measurable results: average RPU up 110%, monthly acquisition costs cut from $80k to $27k, and crash and ANR rates down by over 90%."
-link = '/projects/'
-linkLabel = 'See projects and their results'
+title = "I walk the talk and prefer numbers"
+summary = "I have a bias for action, though not a bias against thinking. I deliver measurable results: average revenue per user up 110%, monthly costs down from $80K to $27K, 7% average increase in partner earnings, and app anomalies slashed by 90% down to just 0.03%."
+link = ""
+linkLabel = ""
 
 [[proof]]
-title = 'Knows which problems to solve'
-summary = "I focus on tangible product impact and measurable outcomes, and on streamlining workflows. At Gojek, my team's focus on measurable outcomes led to a 7% average increase in partner earnings."
-link = '/about/'
-linkLabel = 'More about how I work'
+title = "I want to help"
+summary = "I like to talk to people and know how I can help them be better. This includes everyone on my team and beyond, not just my manager or work bestie."
+link = ""
+linkLabel = ""
 +++
 
-# Hi! I'm [Gurpreet Singh](/about) 👋
+# Hi👋! I'm Gurpreet Singh
 
-I craft software to improve users' lives, currently at [JobGet](https://www.jobget.com/) as Principal Software Engineer. It's all about making our app great for users, delivering results and keeping things super stable.
+I craft software to improve users' lives, currently at [JobGet](https://www.jobget.com/) as Principal Software Engineer.
+
+[What I'm doing now →](/now)

@@ -1,7 +1,7 @@
 +++
-date = '2025-02-23T01:06:53-08:00'
+title = "About"
+date = 2025-02-23T09:06:53.000Z
 draft = false
-title = 'About'
 +++
 
 ## Hi! I'm [Gurpreet Singh](https://www.linkedin.com/in/imGurpreetSK/) 👋
@@ -12,10 +12,10 @@ I craft mobile applications designed to positively impact users' lives and provi
 
 My focus is delivering tangible product impact through technical excellence and tasteful AI integration & adoption. This means shipping high-quality software via initiatives like:
 
-0. Leading cross-functional teams to unify and modernize fragmented, cross-platform mobile portfolios following multiple business acquisitions and scaling QA efficiency through automated integration and E2E testing.
-1. Architecting and leading implementation of core system: Increased average RPU by 110% and user base by 20%.
-2. Developing key retention features: Cut monthly acquisition costs from $80k to $27k.
-3. Spearheading stability improvements: Reduced crash and ANR rates by over 90% (to <0.04%) and significantly boosted store ratings.
+1. Leading cross-functional teams to unify and modernize fragmented, cross-platform mobile portfolios following multiple business acquisitions and scaling QA efficiency through automated integration and E2E testing.
+2. Architecting and leading implementation of core system: Increased average RPU by 110% and user base by 20%.
+3. Developing key retention features: Cut monthly acquisition costs from $80k to $27k.
+4. Spearheading stability improvements: Reduced crash and ANR rates by over 90% (to \<0.04%) and significantly boosted store ratings.
 
 My approach combines enhancing developer experience and strong cross-team collaboration with advocating for practices like TDD, hermetic automation, CI/CD and functional programming – because these directly contribute to building better, more maintainable products. Streamlining workflows is also key; for example, I previously championed changes that reduced CI/CD costs by 30%.
 
