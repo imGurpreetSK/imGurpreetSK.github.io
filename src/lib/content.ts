@@ -30,11 +30,6 @@ export async function getProjects() {
 
 export const entryUrl = (e: Entry) => `/${e.collection}/${e.id}/`;
 
-// Posts written as TILs before /til/ existed: tagged "til" or titled "TIL: ...".
-// /til/ lists them as "Earlier TILs"; the home page leaves them out.
-export const isTilPost = (p: Entry) =>
-	p.data.tags.some((t) => tagSlug(t) === "til") || /^TIL:/i.test(p.data.title);
-
 // Same as Hugo's urlize for tags: lower case, spaces become hyphens.
 export const tagSlug = (tag: string) => tag.trim().toLowerCase().replace(/\s+/g, "-");
 

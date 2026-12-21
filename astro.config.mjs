@@ -20,6 +20,12 @@ const externalLinksInNewTab = {
 
 // https://astro.build/config
 export default defineConfig({
+	// These three were posts before /til/ existed; old links keep working via redirect pages.
+	redirects: {
+		"/posts/til_decimal_min_value": "/til/til_decimal_min_value/",
+		"/posts/kotlin-array-concatenation": "/til/kotlin-array-concatenation/",
+		"/posts/til_gradle_best_practices": "/til/til_gradle_best_practices/",
+	},
 	site: "https://www.gurpreetsk.com",
 	base: "/",
 	trailingSlash: "ignore",

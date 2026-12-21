@@ -1,11 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { entryUrl, formatDate, getPosts, getTils, isTilPost } from "../../lib/content";
+import { entryUrl, formatDate, getTils } from "../../lib/content";
 import { title as SITE_TITLE } from "../../settings/settings.json";
 
 const tils = await getTils();
-// TILs written before this section existed live in posts, tagged "til" or titled "TIL: ...".
-const earlier = (await getPosts()).filter(isTilPost);
 const feed = { title: `${SITE_TITLE}: TIL`, href: "/til/atom.xml" };
 ---
 
@@ -31,22 +29,6 @@ const feed = { title: `${SITE_TITLE}: TIL`, href: "/til/atom.xml" };
 
 	<p class="center"><a href={feed.href}>Subscribe to TIL with RSS</a></p>
 
-	{
-		earlier.length > 0 && (
-			<section class="til-earlier">
-				<h2>Earlier TILs (in Posts)</h2>
-				<p class="til-intro">From before this page existed, filed under posts.</p>
-				<ul class="til-list">
-					{earlier.map((e) => (
-						<li>
-							<a href={entryUrl(e)}>{e.data.title}</a>
-							<time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time>
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
 </BaseLayout>
 
 <style>
@@ -73,12 +55,5 @@ const feed = { title: `${SITE_TITLE}: TIL`, href: "/til/atom.xml" };
 	}
 	.til-list .draft-label {
 		margin-right: 0;
-	}
-	.til-earlier {
-		margin-top: 2.5em;
-	}
-	.til-earlier h2 {
-		font-size: 1.2em;
-		margin-bottom: 0.25em;
 	}
 </style>
