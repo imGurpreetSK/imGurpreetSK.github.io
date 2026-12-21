@@ -28,7 +28,7 @@ const tags = [...(await getTagMap()).keys()];
 	{
 		featured.length > 0 && (
 			<section class="featured-projects" aria-labelledby="projects-heading">
-				<h3 id="projects-heading">Selected projects</h3>
+				<h3 id="projects-heading">Recent projects</h3>
 				{featured.map((project) => (
 					<ProjectCard project={project} compact />
 				))}
