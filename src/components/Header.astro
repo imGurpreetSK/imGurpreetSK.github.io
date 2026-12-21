@@ -26,8 +26,14 @@ import { title, subtitle } from "../settings/settings.json";
 	.site-subtitle {
 		text-align: center;
 	}
+	/* blahg caps the header at 350px, which wraps the title onto two lines. */
+	.header-frame {
+		max-width: none;
+	}
 	.site-title {
-		font-size: 2em;
+		white-space: nowrap;
+		/* 2em, shrinking on narrow phones so the one line still fits. */
+		font-size: min(2em, calc((100vw - 80px) / 11.5));
 		font-weight: bold;
 		margin: 0.67em 0 0.2em;
 	}
