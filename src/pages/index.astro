@@ -19,6 +19,7 @@ const tags = [...(await getTagMap()).keys()];
 ---
 
 <BaseLayout>
+	<div class="home">
 	{Content && <Content />}
 
 	<ProofPoints points={proof} />
@@ -39,19 +40,30 @@ const tags = [...(await getTagMap()).keys()];
 		)
 	}
 
-	<h3>Recent posts</h3>
-	<PostList entries={recent} />
+	<section class="recent-posts" aria-labelledby="posts-heading">
+		<h3 id="posts-heading">Recent posts</h3>
+		<PostList entries={recent} />
+		<p class="center">
+			<a href="/posts/">All posts</a> · <a href="/atom.xml">Subscribe with RSS</a>
+		</p>
+	</section>
 
-	<p class="center">
-		<a href="/posts/">All posts</a> · <a href="/atom.xml">Subscribe with RSS</a>
-	</p>
-	<br />
-
-	<Tags tags={tags} all />
+	<section class="home-tags">
+		<Tags tags={tags} all />
+	</section>
+	</div>
 </BaseLayout>
 
 <style>
-	.featured-projects {
-		margin-block: 2.5rem;
+	/* Every home section gets the same, generous gap above its header. */
+	.home :global(section.proof),
+	.home :global(section.now-snippet),
+	.home .featured-projects,
+	.home .recent-posts,
+	.home .home-tags {
+		margin-block: 4.5rem 0;
+	}
+	.home .home-tags {
+		margin-block-end: 2rem;
 	}
 </style>
