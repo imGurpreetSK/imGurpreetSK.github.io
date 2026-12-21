@@ -22,6 +22,11 @@ import { title, subtitle } from "../settings/settings.json";
 	<HeaderLink href="/contact/">contact</HeaderLink>
 </nav>
 <style>
+	/* blahg caps the header at 350px, which wraps the title; let it use the
+	   full width and wrap only when the screen is too narrow. */
+	.header-frame {
+		max-width: none;
+	}
 	.site-title,
 	.site-subtitle {
 		text-align: center;
