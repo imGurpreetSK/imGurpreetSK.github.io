@@ -4,7 +4,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PostList from "../components/PostList.astro";
 import Tags from "../components/Tags.astro";
 import ProofPoints from "../components/ProofPoints.astro";
-import NowSnippet from "../components/NowSnippet.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { getPosts, getProjects, getTagMap, isTilPost } from "../lib/content";
 
@@ -23,8 +22,6 @@ const tags = [...(await getTagMap()).keys()];
 	{Content && <Content />}
 
 	<ProofPoints points={proof} />
-
-	<NowSnippet />
 
 	{
 		featured.length > 0 && (
@@ -57,7 +54,6 @@ const tags = [...(await getTagMap()).keys()];
 <style>
 	/* Every home section gets the same, generous gap above its header. */
 	.home :global(section.proof),
-	.home :global(section.now-snippet),
 	.home .featured-projects,
 	.home .recent-posts,
 	.home .home-tags {
