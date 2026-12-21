@@ -5,8 +5,8 @@ body {
 }
 
 html {
-	--content-width: 65rch;
-	--breakout-width: 78rch;
+	--content-width: 100rch; /* matches the Hugo site (max-width: 100ch) */
+	--breakout-width: 100rch; /* code and images as wide as text, as on Hugo */
 	--gutter: 2.5rem;
 	--wing: minmax(0, calc((var(--breakout-width) - var(--content-width)) / 2));
 	container-type: inline-size;
