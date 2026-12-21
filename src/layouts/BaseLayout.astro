@@ -1,0 +1,34 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ColorScript from "../components/ColorScript.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+	article?: {
+		date: Date;
+		author?: string;
+		section: string;
+		tags: string[];
+		wordCount: number;
+	};
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-us">
+	<BaseHead {...props} />
+	<body>
+		<Header />
+		<main>
+			<slot />
+		</main>
+		<slot name="after-main" />
+		<Footer />
+		<ColorScript />
+	</body>
+</html>

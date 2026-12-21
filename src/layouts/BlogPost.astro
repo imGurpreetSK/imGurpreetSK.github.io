@@ -1,0 +1,37 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Tags from "../components/Tags.astro";
+import { excerpt, formatDate, getTagMap, plainText, type Entry } from "../lib/content";
+
+interface Props {
+	entry: Entry;
+}
+
+const { entry } = Astro.props;
+const { title, date, tags, description, author, draft } = entry.data;
+const html = entry.rendered?.html ?? "";
+const allTags = [...(await getTagMap()).keys()];
+---
+
+<BaseLayout
+	title={title}
+	description={description ?? excerpt(html)}
+	article={{
+		date,
+		author,
+		section: entry.collection,
+		tags,
+		wordCount: plainText(html).split(" ").filter(Boolean).length,
+	}}
+>
+	<article>
+		<h1 class="article-title">{title}</h1>
+		<span><time datetime={date.toISOString()}>{formatDate(date)}</time>{draft && " (draft)"}</span>
+		<Tags tags={tags} />
+		<hr />
+		<div class="blog-post">
+			<slot />
+		</div>
+	</article>
+	<Tags slot="after-main" tags={allTags} all />
+</BaseLayout>

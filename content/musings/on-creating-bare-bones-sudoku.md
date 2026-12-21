@@ -3,7 +3,7 @@ title = "On creating bare-bones sudoku"
 date = "2024-09-03T23:51:03-08:00"
 draft = false
 author = "Gurpreet"
-tags = ["coding challenge"]
+tags = ["coding-challenge"]
 +++
 
 I love John Crickett's coding challenges. They're (almost) bite sized challenges that can be done in a weekend and extended as much as you want to add more functionalities. I highly recommend you try some.

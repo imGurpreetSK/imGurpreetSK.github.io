@@ -1,6 +1,6 @@
 # gurpreetsk.com: Hugo to Astro migration plan
 
-Written 2026-12-20. Status: plan, before execution.
+Written 2026-12-20. Status: executed on branch `astro-migration`; see Execution notes at the end.
 
 ## Goal
 
@@ -104,7 +104,7 @@ Replace `hugo.yaml` with `deploy.yml`: on push to `main` → checkout → Node 2
 
 ### 8. Verify (before reporting back)
 1. `npm run build:site` succeeds with no warnings about content.
-2. Every published URL in today's sitemap exists in the build: 59 pages, i.e. 63 local sitemap entries minus 3 drafts and `/tags/hugo/`.
+2. Every URL in the live sitemap (63) exists in the build, except `/tags/hugo/` (dropped on purpose): 62 pages.
 3. `/atom.xml` and `/feed.json` parse, hold 18 items each, and their `guid` / `id` values match today's.
 4. Images under `/assets/...` and the radical-candor figure resolve; Kotlin blocks are highlighted in both themes.
 5. Internal links resolve. One existing broken link is reported, not fixed: `/posts/kotlin-serialization-getting-started` in `kotlinx-serialization-process-working.md`.
@@ -117,7 +117,7 @@ All changes stay on the `astro-migration` branch until you have tested them loca
 1. Test locally in `.worktrees/astro-migration`: `npm ci`, then `npm run build:site && npm run preview` (no keys needed), and `npm run dev` once the Tina keys are in `.env`.
 2. Create a Tina Cloud project linked to imGurpreetSK/imGurpreetSK.github.io; add the site URL; copy the client ID and token.
 3. Replace `<tina-cloud-keys-1>` / `<tina-cloud-keys-2>` in `.env`, and add GitHub secrets `TINA_CLIENT_ID` and `TINA_TOKEN`.
-4. In your main tree, commit or stash the two uncommitted files. `One Box, Seven Containers.md` has no front matter yet; Astro won't build while it sits in `content/posts/` without at least `title`, `date` and `draft = true`.
+4. In your main tree, delete the untracked Hugo build folder `public/` (git refuses to merge over it), then commit or stash the two uncommitted files. `One Box, Seven Containers.md` has no front matter yet; Astro won't build while it sits in `content/posts/` without at least `title`, `date` and `draft = true`.
 5. Merge `astro-migration` into `main` and push; watch the Actions run; check the live URLs and both feeds.
 6. Roll back if needed: revert the merge commit and push; the Hugo workflow returns with it.
 
@@ -129,3 +129,12 @@ Landing page with four proof points, Now page with home snippet, Projects, /til/
 - **TOML front matter support:** unverified for Astro 7 and Tina; step 2.3 checks it, with YAML as the fallback.
 - **Rehype plugins:** Astro 7's default Markdown processor (Sätteri) doesn't run rehype plugins. If the external-link behaviour needs one, the site switches to the optional unified pipeline.
 - **GitButler:** your repo has GitButler branches. Work stays on a plain git worktree and branch, and `main` is not touched.
+
+## Execution notes (2026-12-20)
+
+- Astro 7.5.2 and TinaCMS 3.15 both read the TOML (`+++`) front matter as-is; no content was converted.
+- Content edits on the branch: the resume link was removed from About; the radical-candor `{{< figure >}}` became a Markdown image, with the image moved to `public/posts/book-notes/radical-candor/images/` (same URL as before); the tag `coding challenge` became `coding-challenge`, matching its URL.
+- External links open in a new tab through a small Sätteri plugin in `astro.config.mjs`, with no switch to the unified pipeline.
+- `robots.txt` now points to this site's sitemap; the Hugo theme's file pointed to another site's.
+- Results: 62 of the 63 live URLs are built (all but `/tags/hugo/`). `/atom.xml` and `/feed.json` each carry 18 posts with the same `guid`s and `id`s as today. There's one broken internal link, which already exists today: `/posts/kotlin-serialization-getting-started` in `kotlinx-serialization-process-working.md`.
+- Drafts appear only under `npm start` / `npm run dev`, marked "(draft)"; builds leave them out.

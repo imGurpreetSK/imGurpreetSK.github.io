@@ -1,0 +1,25 @@
+{
+	"name": "gurpreetsk.com",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.23.4"
+	},
+	"scripts": {
+		"dev": "tinacms dev -c \"astro dev\"",
+		"start": "astro dev",
+		"build": "tinacms build && astro build",
+		"build:site": "astro build",
+		"preview": "astro preview",
+		"astro": "astro"
+	},
+	"devDependencies": {
+		"@astrojs/markdown-satteri": "^0.5.0",
+		"@tinacms/cli": "^4.0.7",
+		"astro": "^7.5.2"
+	},
+	"dependencies": {
+		"tinacms": "^3.15.2"
+	}
+}

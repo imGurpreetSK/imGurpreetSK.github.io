@@ -1,0 +1,16 @@
+---
+import { render } from "astro:content";
+import BlogPost from "../../layouts/BlogPost.astro";
+import { getMusings } from "../../lib/content";
+
+export async function getStaticPaths() {
+	return (await getMusings()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BlogPost entry={entry}>
+	<Content />
+</BlogPost>

@@ -1,0 +1,34 @@
+---
+import HeaderLink from "./HeaderLink.astro";
+import { title, subtitle } from "../settings/settings.json";
+---
+
+<header>
+	<div class="header-section">
+		<div class="header-frame">
+			<p class="site-title"><a href="/">{title}</a></p>
+			{subtitle && <p class="site-subtitle">{subtitle}</p>}
+		</div>
+	</div>
+</header>
+<nav class="full">
+	<HeaderLink href="/">home</HeaderLink>
+	<HeaderLink href="/about/">about</HeaderLink>
+	<HeaderLink href="/posts/">posts</HeaderLink>
+	<HeaderLink href="/musings/">musings</HeaderLink>
+</nav>
+<style>
+	.site-title {
+		font-size: 2em;
+		font-weight: bold;
+		margin: 0.67em 0 0.2em;
+	}
+	.site-title a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.site-subtitle {
+		font-size: 1.2em;
+		margin: 0.5em 0;
+	}
+</style>

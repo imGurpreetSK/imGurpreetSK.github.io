@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostList from "../../components/PostList.astro";
+import { getTagMap } from "../../lib/content";
+
+export async function getStaticPaths() {
+	const tags = await getTagMap();
+	return [...tags.entries()].map(([tag, entries]) => ({ params: { tag }, props: { entries } }));
+}
+
+const { tag } = Astro.params;
+const { entries } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`}>
+	<h1>Tagged "{tag}"</h1>
+	<PostList entries={entries} />
+	<p class="center"><a href="/tags/">All tags</a></p>
+</BaseLayout>

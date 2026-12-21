@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Tags from "../components/Tags.astro";
+import { getTagMap } from "../lib/content";
+
+const tags = [...(await getTagMap()).keys()];
+---
+
+<BaseLayout title="Page not found">
+	<h1>404: Page not found</h1>
+	<p><a href="/">Go home</a>, or browse by tag:</p>
+	<Tags tags={tags} all />
+</BaseLayout>

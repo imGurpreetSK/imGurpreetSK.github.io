@@ -1,0 +1,25 @@
+---
+import Post from "./Post.astro";
+import { entryUrl, type Entry } from "../lib/content";
+
+interface Props {
+	entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="posts-list">
+	{
+		entries.map((e) => (
+			<Post
+				url={entryUrl(e)}
+				title={e.data.title}
+				date={e.data.date}
+				tags={e.data.tags}
+				description={e.data.description}
+				draft={e.data.draft}
+			/>
+		))
+	}
+</ul>

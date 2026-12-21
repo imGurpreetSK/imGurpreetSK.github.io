@@ -1,0 +1,24 @@
+---
+import { tagUrl } from "../lib/content";
+
+interface Props {
+	tags: string[];
+	all?: boolean;
+}
+
+const { tags, all } = Astro.props;
+---
+
+{all && <h3 class="tag-title">View posts by <a href="/tags/">tag</a></h3>}
+<div class={all ? "tags" : undefined}>
+	{
+		tags.map((tag) => (
+			<>
+				<a class="tag" href={tagUrl(tag)}>
+					#{tag}
+				</a>
+				{` `}
+			</>
+		))
+	}
+</div>

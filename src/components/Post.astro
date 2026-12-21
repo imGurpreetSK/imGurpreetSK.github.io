@@ -1,0 +1,31 @@
+---
+import { formatDate, tagUrl } from "../lib/content";
+
+interface Props {
+	url: string;
+	title: string;
+	date: Date;
+	tags?: string[];
+	description?: string;
+	draft?: boolean;
+}
+
+const { url, title, date, tags = [], description, draft } = Astro.props;
+---
+
+<li class="post">
+	<a href={url} class="title">{title}</a>
+	{draft && <span class="draft-label">(draft)</span>}
+	<time datetime={date.toISOString()}>{formatDate(date)}</time>
+	<br />
+	{description && <span class="excerpt">{description}</span>}
+	<div>
+		{
+			tags.map((tag) => (
+				<a class="tag" href={tagUrl(tag)}>
+					#{tag}
+				</a>
+			))
+		}
+	</div>
+</li>

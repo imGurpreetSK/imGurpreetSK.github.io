@@ -30,7 +30,7 @@ After establishing this foundation, Scott masterfully elaborates each key term i
 
 This last point centers on the 'Get Stuff Done' (GSD) cycle — a framework for moving from ideas to results through listening, clarifying, debating, deciding, persuading, executing, and learning.
 
-{{< figure src="images/get-stuff-done-cycle.png" alt="The Get Stuff Done Cycle showing the iterative process from listening through learning" class="center" >}}
+![The Get Stuff Done Cycle showing the iterative process from listening through learning](/posts/book-notes/radical-candor/images/get-stuff-done-cycle.png)
 
 ## Part Two: Implementation
 

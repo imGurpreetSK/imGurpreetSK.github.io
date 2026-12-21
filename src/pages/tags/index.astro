@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getTagMap, tagUrl } from "../../lib/content";
+
+const tags = await getTagMap();
+---
+
+<BaseLayout title="Tags">
+	<h1>Tags</h1>
+	<ul class="tags-list">
+		{
+			[...tags.entries()].map(([tag, entries]) => (
+				<li>
+					<a class="tag" href={tagUrl(tag)}>#{tag}</a> ({entries.length})
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>
