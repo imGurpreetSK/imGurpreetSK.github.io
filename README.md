@@ -26,7 +26,7 @@ Personal site of Gurpreet Singh, built with [Astro](https://astro.build) from ca
 
 ## Tina keys
 
-Copy `.env.example` to `.env` and replace `<tina-cloud-keys-1>` (client ID) and `<tina-cloud-keys-2>` (token) with the values from your Tina Cloud project. For deploys, add `TINA_CLIENT_ID` and `TINA_TOKEN` as GitHub Actions repository secrets.
+Copy `.env.example` to `.env` and replace `<tina-cloud-keys-1>` (client ID), `<tina-cloud-keys-2>` (content token) and `<tina-cloud-keys-3>` (search token) with the values from your Tina Cloud project. For deploys, add `TINA_CLIENT_ID`, `TINA_TOKEN` and `TINA_SEARCH_TOKEN` as GitHub Actions repository secrets. The search token powers search in the Tina editor.
 
 ## Feeds and deploy
 

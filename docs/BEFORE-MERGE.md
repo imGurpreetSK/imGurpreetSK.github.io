@@ -7,7 +7,8 @@ For later. Everything below waits until you've tested the site locally and are r
 - [ ] In `.env` (worktree root, git-ignored), replace:
   - `<tina-cloud-keys-1>` with your Tina Cloud **client ID** (`TINA_CLIENT_ID`)
   - `<tina-cloud-keys-2>` with your Tina Cloud **token** (`TINA_TOKEN`)
-- [ ] In GitHub, under imGurpreetSK/imGurpreetSK.github.io > Settings > Secrets and variables > Actions, add repository secrets `TINA_CLIENT_ID` and `TINA_TOKEN` with the same values.
+  - `<tina-cloud-keys-3>` with your Tina Cloud **search token** (`TINA_SEARCH_TOKEN`; Tina Cloud > project > API tokens, the search/indexer token)
+- [ ] In GitHub, under imGurpreetSK/imGurpreetSK.github.io > Settings > Secrets and variables > Actions, add repository secrets `TINA_CLIENT_ID`, `TINA_TOKEN` and `TINA_SEARCH_TOKEN` with the same values.
 - [ ] In the Tina Cloud project, confirm the repository is imGurpreetSK/imGurpreetSK.github.io and the site URL is https://www.gurpreetsk.com.
 
 ## 2. Main working tree clean-up

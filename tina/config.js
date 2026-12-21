@@ -44,6 +44,17 @@ export default defineConfig({
 	clientId: process.env.TINA_CLIENT_ID, // from your Tina Cloud project
 	token: process.env.TINA_TOKEN, // read-only content token from Tina Cloud
 
+	// Search in the editor (Tina Cloud search). Indexes titles, tags and the
+	// start of each text field; content is re-indexed on build and in `tinacms dev`.
+	search: {
+		tina: {
+			indexerToken: process.env.TINA_SEARCH_TOKEN, // Tina Cloud > project > API tokens (search)
+			stopwordLanguages: ["eng"],
+		},
+		indexBatchSize: 100,
+		maxSearchIndexFieldLength: 100,
+	},
+
 	build: {
 		outputFolder: "admin",
 		publicFolder: "public",
