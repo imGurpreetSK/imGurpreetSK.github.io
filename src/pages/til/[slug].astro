@@ -1,0 +1,24 @@
+---
+import { render } from "astro:content";
+import BlogPost from "../../layouts/BlogPost.astro";
+import { getTils } from "../../lib/content";
+
+export async function getStaticPaths() {
+	return (await getTils()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BlogPost entry={entry}>
+	<Content />
+	<p class="til-back"><a href="/til/">More TILs</a></p>
+</BlogPost>
+
+<style>
+	.til-back {
+		margin-top: 2em;
+		font-size: 0.9em;
+	}
+</style>

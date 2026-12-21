@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { entryUrl, formatDate, getPosts, getTils, isTilPost } from "../../lib/content";
+import { title as SITE_TITLE } from "../../settings/settings.json";
+
+const tils = await getTils();
+// TILs written before this section existed live in posts, tagged "til" or titled "TIL: ...".
+const earlier = (await getPosts()).filter(isTilPost);
+const feed = { title: `${SITE_TITLE}: TIL`, href: "/til/atom.xml" };
+---
+
+<BaseLayout title="TIL" description="Today I learned: short notes, newest first." feeds={[feed]}>
+	<h1>TIL</h1>
+	<p class="til-intro">Today I learned: short notes on small things, newest first.</p>
+
+	{
+		tils.length > 0 ? (
+			<ul class="til-list">
+				{tils.map((e) => (
+					<li>
+						<a href={entryUrl(e)}>{e.data.title}</a>
+						{e.data.draft && <span class="draft-label">(draft)</span>}
+						<time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time>
+					</li>
+				))}
+			</ul>
+		) : (
+			<p class="til-empty">Nothing here yet.</p>
+		)
+	}
+
+	<p class="center"><a href={feed.href}>Subscribe to TIL with RSS</a></p>
+
+	{
+		earlier.length > 0 && (
+			<section class="til-earlier">
+				<h2>Earlier TILs (in Posts)</h2>
+				<p class="til-intro">From before this page existed, filed under posts.</p>
+				<ul class="til-list">
+					{earlier.map((e) => (
+						<li>
+							<a href={entryUrl(e)}>{e.data.title}</a>
+							<time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</BaseLayout>
+
+<style>
+	.til-intro,
+	.til-empty {
+		color: var(--gray);
+	}
+	.til-empty {
+		font-style: italic;
+	}
+	.til-list {
+		list-style: none;
+		padding: 0;
+	}
+	.til-list li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.75em;
+		margin: 0 0 0.75em;
+	}
+	.til-list time {
+		font-size: 0.85em;
+	}
+	.til-list .draft-label {
+		margin-right: 0;
+	}
+	.til-earlier {
+		margin-top: 2.5em;
+	}
+	.til-earlier h2 {
+		font-size: 1.2em;
+		margin-bottom: 0.25em;
+	}
+</style>

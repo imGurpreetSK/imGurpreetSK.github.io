@@ -1,0 +1,88 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Proof = CollectionEntry<"pages">["data"]["proof"][number];
+
+interface Props {
+	points: Proof[];
+	heading?: string;
+}
+
+const { points, heading = "What I bring" } = Astro.props;
+---
+
+{
+	points.length > 0 && (
+		<section class="proof" aria-labelledby="proof-heading">
+			<h3 id="proof-heading">{heading}</h3>
+			<ul class="proof-grid breakout">
+				{points.map((p) => (
+					<li class="proof-item">
+						<h4 class="proof-title">{p.title}</h4>
+						<p class="proof-summary">{p.summary}</p>
+						{p.link && (
+							<a class="proof-link" href={p.link}>
+								{p.linkLabel ?? "See the evidence"}&nbsp;&rarr;
+							</a>
+						)}
+					</li>
+				))}
+			</ul>
+		</section>
+	)
+}
+
+<style>
+	.proof {
+		margin-block: 2.5rem;
+	}
+
+	.proof-grid {
+		list-style: none;
+		padding: 0;
+		margin-block: 1rem 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.proof-item {
+		display: flex;
+		flex-direction: column;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--moretransblack);
+		border-radius: 6px;
+	}
+
+	.proof-title {
+		margin: 0 0 0.5rem;
+		font-size: 1.1em;
+		font-weight: bold;
+		color: var(--black);
+	}
+
+	.proof-summary {
+		margin: 0 0 0.75rem;
+		flex-grow: 1;
+	}
+
+	.proof-link {
+		font-size: 0.9em;
+		align-self: flex-start;
+	}
+
+	@media (max-width: 600px) {
+		.proof-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.proof-item {
+			border-color: var(--moretranswhite);
+		}
+		.proof-title {
+			color: var(--white);
+		}
+	}
+</style>

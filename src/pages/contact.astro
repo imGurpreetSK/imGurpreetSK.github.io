@@ -1,0 +1,31 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { excerpt } from "../lib/content";
+
+// Email and social links only, no form. Edit the text in content/contact.md.
+const contact = await getEntry("pages", "contact");
+if (!contact) throw new Error("content/contact.md is missing");
+const { Content } = await render(contact);
+---
+
+<BaseLayout title={contact.data.title} description={contact.data.description ?? excerpt(contact.rendered?.html)}>
+	<h1>{contact.data.title}</h1>
+	<article class="blog-post contact">
+		<Content />
+	</article>
+</BaseLayout>
+
+<style>
+	.contact :global(ul) {
+		list-style: none;
+		padding-left: 0;
+	}
+	.contact :global(li) {
+		margin: 0.25em 0;
+	}
+	.contact :global(h2) {
+		font-size: 1.2em;
+		margin-top: 2em;
+	}
+</style>

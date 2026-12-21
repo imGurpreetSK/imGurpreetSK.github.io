@@ -112,6 +112,8 @@ Replace `hugo.yaml` with `deploy.yml`: on push to `main` → checkout → Node 2
 7. The main working tree's `git status` is identical before and after.
 
 ## Cutover (needs your go-ahead; not part of this run)
+The live checklist for this step is `docs/BEFORE-MERGE.md`.
+
 All changes stay on the `astro-migration` branch until you have tested them locally; nothing reaches `main` before that.
 
 1. Test locally in `.worktrees/astro-migration`: `npm ci`, then `npm run build:site && npm run preview` (no keys needed), and `npm run dev` once the Tina keys are in `.env`.

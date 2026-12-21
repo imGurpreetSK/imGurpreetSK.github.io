@@ -1,0 +1,29 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate } from "../lib/content";
+
+// A now page (https://nownownow.com/about): what I'm focused on at the moment.
+const now = await getEntry("pages", "now");
+if (!now) throw new Error("content/now.md is missing");
+const { Content } = await render(now);
+const { title, description, date } = now.data;
+---
+
+<BaseLayout title={title} description={description}>
+	<article>
+		<h1 class="article-title">{title}</h1>
+		<p class="updated">Last updated <time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+		<hr />
+		<div class="blog-post">
+			<Content />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.updated {
+		margin: 0;
+		color: var(--gray);
+	}
+</style>

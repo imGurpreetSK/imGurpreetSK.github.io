@@ -1,0 +1,30 @@
+# Before merging `astro-migration` into `main`
+
+For later. Everything below waits until you've tested the site locally and are ready to go live.
+
+## 1. Tina Cloud keys
+
+- [ ] In `.env` (worktree root, git-ignored), replace:
+  - `<tina-cloud-keys-1>` with your Tina Cloud **client ID** (`TINA_CLIENT_ID`)
+  - `<tina-cloud-keys-2>` with your Tina Cloud **token** (`TINA_TOKEN`)
+- [ ] In GitHub, under imGurpreetSK/imGurpreetSK.github.io > Settings > Secrets and variables > Actions, add repository secrets `TINA_CLIENT_ID` and `TINA_TOKEN` with the same values.
+- [ ] In the Tina Cloud project, confirm the repository is imGurpreetSK/imGurpreetSK.github.io and the site URL is https://www.gurpreetsk.com.
+
+## 2. Main working tree clean-up
+
+- [ ] Delete the untracked Hugo build folder `public/` in the main working tree. Git refuses to merge while it's there, because the branch now tracks `public/assets/`.
+- [ ] Commit or stash your two uncommitted files:
+  - `content/about/_index.md`: the "Initiatives I've proudly shipped" section. On this branch the resume link is removed from the same file, so expect a small merge to resolve.
+  - `content/posts/One Box, Seven Containers.md`: add TOML front matter first, at least `title`, `date` and `draft = true`, or the Astro build stops on it.
+
+## 3. Merge and deploy
+
+- [ ] `git merge astro-migration` on `main`, then push.
+- [ ] Watch the "Deploy site to Pages" run in GitHub Actions. If Tina reports a schema mismatch on the first run, wait for Tina Cloud to index `main`, then re-run the workflow (Actions > the run > Re-run jobs).
+- [ ] Check the live site: home, a post, a musing, `/til/`, `/projects/`, `/now/`, `/contact/`, `/atom.xml`, `/feed.json`, `/sitemap.xml` and `/admin/index.html` (the Tina editor).
+- [ ] To roll back: revert the merge commit and push; the Hugo workflow returns with it.
+
+## 4. Content placeholders
+
+- [ ] Search the repo for `TODO:` and fill in or remove each placeholder (projects, Now page) before merging.
+- [ ] Fix the existing broken link in `content/posts/kotlinx-serialization-process-working.md`: `/posts/kotlin-serialization-getting-started` should be `/posts/kotlinx-serialization-getting-started/`.

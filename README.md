@@ -6,6 +6,9 @@ Personal site of Gurpreet Singh, built with [Astro](https://astro.build) from ca
 
 - `content/posts/` posts, at `/posts/<file-name>/`
 - `content/musings/` musings, at `/musings/<file-name>/`
+- `content/til/` TIL notes, at `/til/<file-name>/`
+- `content/projects/` projects (problem, role, result), listed on `/projects/`
+- `content/now.md`, `content/contact.md` the Now and Contact pages; home proof points live in `content/_index.md` front matter
 - `content/_index.md` home intro; `content/about/_index.md` About page
 - Front matter is TOML (`+++`): `title`, `date`, `draft`, `author`, `tags`, optional `description`
 - Images live in `public/assets/` and are linked as `/assets/...`
@@ -27,4 +30,4 @@ Copy `.env.example` to `.env` and replace `<tina-cloud-keys-1>` (client ID) and 
 
 ## Feeds and deploy
 
-`/atom.xml` (RSS 2.0) and `/feed.json` (JSON Feed) carry posts only. Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and deploys to GitHub Pages.
+`/atom.xml` (RSS 2.0) and `/feed.json` (JSON Feed) carry posts only. Musings, TIL and each tag have their own RSS feeds: `/musings/atom.xml`, `/til/atom.xml` and `/tags/<tag>/atom.xml` (posts with that tag). Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and deploys to GitHub Pages.

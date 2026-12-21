@@ -2,11 +2,14 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostList from "../../components/PostList.astro";
 import { getMusings } from "../../lib/content";
+import { title as SITE_TITLE } from "../../settings/settings.json";
 
 const musings = await getMusings();
+const feed = { title: `${SITE_TITLE}: Musings`, href: "/musings/atom.xml" };
 ---
 
-<BaseLayout title="Musings">
+<BaseLayout title="Musings" feeds={[feed]}>
 	<h1>Musings</h1>
 	<PostList entries={musings} />
+	<p class="center"><a href={feed.href}>Subscribe to musings with RSS</a></p>
 </BaseLayout>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getProjects } from "../../lib/content";
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Selected projects: the problem, my role and the result.">
+	<h1>Projects</h1>
+	<p>Selected work: the problem, my role and the result.</p>
+	{projects.map((project) => <ProjectCard project={project} />)}
+</BaseLayout>

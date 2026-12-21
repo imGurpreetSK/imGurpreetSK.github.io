@@ -1,0 +1,54 @@
+---
+import { getEntry } from "astro:content";
+import { formatDate, plainText } from "../lib/content";
+
+// A short "what I'm doing now" teaser, drawn from content/now.md:
+// its `description`, or else the first paragraph of the page.
+const now = await getEntry("pages", "now");
+const firstParagraph = (html = "") => plainText(html.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? "");
+const summary = now ? now.data.description || firstParagraph(now.rendered?.html) : "";
+---
+
+{
+	now && (
+		<section class="now-snippet" aria-labelledby="now-heading">
+			<h3 id="now-heading">Now</h3>
+			<p class="now-summary">{summary}</p>
+			<p class="now-meta">
+				<span>
+					Updated <time datetime={now.data.date.toISOString()}>{formatDate(now.data.date)}</time>
+				</span>
+				<a href="/now/">What I'm doing now&nbsp;&rarr;</a>
+			</p>
+		</section>
+	)
+}
+
+<style>
+	.now-snippet {
+		margin-block: 2.5rem;
+	}
+
+	.now-summary {
+		margin: 0 0 0.5rem;
+		padding-left: 1rem;
+		border-left: 3px solid var(--moretransblack);
+	}
+
+	.now-meta {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+		margin: 0;
+		padding-left: calc(1rem + 3px);
+		font-size: 0.9em;
+		color: var(--gray);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.now-summary {
+			border-left-color: var(--moretranswhite);
+		}
+	}
+</style>

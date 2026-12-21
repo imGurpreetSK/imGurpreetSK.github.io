@@ -1,0 +1,170 @@
+---
+import { render } from "astro:content";
+import type { Project } from "../lib/content";
+
+interface Props {
+	project: Project;
+	// Compact: title, organization and result only, linking to the card on /projects/.
+	compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const { title, organization, period, role, problem, result, links } = project.data;
+const meta = [organization, period].map((s) => s?.trim()).filter(Boolean).join(" · ");
+const anchor = `/projects/#${project.id}`;
+const hasNotes = !compact && Boolean(project.body?.trim());
+const { Content } = hasNotes ? await render(project) : { Content: null };
+
+// Placeholders the owner still has to fill in stand out in a local preview.
+const todo = (s: string) => ({ todo: s.trim().startsWith("TODO:") });
+const isRemote = (url: string) => /^https?:\/\//.test(url);
+---
+
+{
+	compact ? (
+		<article class="project compact">
+			<div class="project-head">
+				<h4 class="project-title">
+					<a href={anchor}>{title}</a>
+				</h4>
+				{meta && <span class="project-meta">{meta}</span>}
+			</div>
+			<p class:list={["project-result", todo(result)]}>{result}</p>
+		</article>
+	) : (
+		<article class="project" id={project.id}>
+			<h2 class="project-title">{title}</h2>
+			{meta && <p class="project-meta">{meta}</p>}
+			<dl class="project-facts">
+				<dt>Problem</dt>
+				<dd class:list={todo(problem)}>{problem}</dd>
+				<dt>My role</dt>
+				<dd class:list={todo(role)}>{role}</dd>
+				<dt>Result</dt>
+				<dd class:list={todo(result)}>{result}</dd>
+			</dl>
+			{Content && (
+				<div class="project-notes">
+					<Content />
+				</div>
+			)}
+			{links.length > 0 && (
+				<p class="project-links">
+					{links.map((l) =>
+						isRemote(l.url) ? (
+							<a href={l.url} target="_blank" rel="noopener">
+								{l.label}
+							</a>
+						) : (
+							<a href={l.url}>{l.label}</a>
+						),
+					)}
+				</p>
+			)}
+		</article>
+	)
+}
+
+<style>
+	.project {
+		margin: 0 0 1.5rem;
+	}
+
+	.project:not(.compact) {
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--moretransblack);
+		border-radius: 6px;
+		scroll-margin-top: 4rem;
+	}
+
+	.project-title {
+		margin: 0 0 0.25rem;
+		line-height: 1.3;
+		color: var(--black);
+	}
+
+	h2.project-title {
+		font-size: 1.3em;
+		font-weight: bold;
+	}
+
+	.project-meta {
+		margin: 0 0 0.5rem;
+		font-style: italic;
+		color: var(--gray);
+	}
+
+	.project-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 0.75rem;
+	}
+
+	.project-head .project-title {
+		margin: 0;
+		font-size: 1.2em;
+		font-weight: normal;
+	}
+
+	.project-head .project-meta {
+		margin: 0;
+	}
+
+	.project-result {
+		margin: 0.25rem 0 0;
+	}
+
+	.project-facts {
+		display: grid;
+		grid-template-columns: 8ch minmax(0, 1fr);
+		gap: 0.5rem 1rem;
+		margin: 0.75rem 0 0;
+	}
+
+	.project-facts dt {
+		color: var(--gray);
+	}
+
+	.project-facts dd {
+		margin: 0;
+	}
+
+	.project-notes {
+		margin-top: 0.75rem;
+	}
+
+	.project-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		margin: 0.75rem 0 0;
+	}
+
+	.todo {
+		color: var(--red);
+		font-style: italic;
+	}
+
+	@media (max-width: 600px) {
+		.project-facts {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+		.project-facts dd {
+			margin-bottom: 0.5rem;
+		}
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.project:not(.compact) {
+			border-color: var(--moretranswhite);
+		}
+		.project-title {
+			color: var(--white);
+		}
+		.todo {
+			color: var(--pink);
+		}
+	}
+</style>

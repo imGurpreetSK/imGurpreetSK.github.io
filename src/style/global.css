@@ -295,3 +295,13 @@ ul li time {
 	list-style: none;
 	padding-left: 0;
 }
+
+/* Eight nav links wrap on phones: keep the rows tight. */
+@media (max-width: 600px) {
+	nav a {
+		margin: 0.5rem 0;
+	}
+	nav {
+		padding: 0.5rem 0;
+	}
+}

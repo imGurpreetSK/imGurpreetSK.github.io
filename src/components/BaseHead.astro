@@ -15,10 +15,12 @@ interface Props {
 		tags: string[];
 		wordCount: number;
 	};
+	// Extra feeds for this page, e.g. the musings or a tag feed.
+	feeds?: { title: string; href: string }[];
 }
 
 const SITE_DESCRIPTION = SITE_TITLE;
-const { title, description, article } = Astro.props;
+const { title, description, article, feeds = [] } = Astro.props;
 const isHome = Astro.url.pathname === "/";
 const pageTitle = isHome || !title ? SITE_TITLE : `${title} | ${SITE_TITLE}`;
 const metaDescription = description || SITE_DESCRIPTION;
@@ -87,6 +89,7 @@ const jsonLd = article
 	<!-- Feeds and sitemap (same URLs as the Hugo site) -->
 	<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/atom.xml" />
 	<link rel="alternate" type="application/feed+json" title={SITE_TITLE} href="/feed.json" />
+	{feeds.map((f) => <link rel="alternate" type="application/rss+xml" title={f.title} href={f.href} />)}
 	<link rel="sitemap" href="/sitemap.xml" />
 
 	{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

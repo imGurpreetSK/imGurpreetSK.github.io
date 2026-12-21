@@ -1,12 +1,13 @@
 // Sitemap at /sitemap.xml, the URL search engines already know.
 import type { APIRoute } from "astro";
-import { entryUrl, getMusings, getPosts, getTagMap, type Entry } from "../lib/content";
+import { entryUrl, getMusings, getPosts, getTagMap, getTils, type Entry } from "../lib/content";
 
 export const GET: APIRoute = async ({ site }) => {
 	const base = site!.href.replace(/\/$/, "");
 	const posts = await getPosts();
 	const musings = await getMusings();
 	const tags = await getTagMap();
+	const tils = await getTils();
 	const newest = (list: Entry[]) => list[0]?.data.date;
 
 	const urls: { loc: string; lastmod?: Date }[] = [
@@ -16,6 +17,11 @@ export const GET: APIRoute = async ({ site }) => {
 		...posts.map((p) => ({ loc: entryUrl(p), lastmod: p.data.date })),
 		{ loc: "/musings/", lastmod: newest(musings) },
 		...musings.map((m) => ({ loc: entryUrl(m), lastmod: m.data.date })),
+		{ loc: "/til/", lastmod: newest(tils) },
+		...tils.map((t) => ({ loc: entryUrl(t), lastmod: t.data.date })),
+		{ loc: "/projects/" },
+		{ loc: "/now/" },
+		{ loc: "/contact/" },
 		{ loc: "/tags/" },
 		...[...tags.entries()].map(([tag, entries]) => ({ loc: `/tags/${tag}/`, lastmod: newest(entries) })),
 	];

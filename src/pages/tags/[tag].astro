@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostList from "../../components/PostList.astro";
 import { getTagMap } from "../../lib/content";
+import { title as SITE_TITLE } from "../../settings/settings.json";
 
 export async function getStaticPaths() {
 	const tags = await getTagMap();
@@ -10,10 +11,22 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 const { entries } = Astro.props;
+// Tag feeds carry posts only, so a tag used only by musings has no feed (see ./[tag]/atom.xml.ts).
+const hasPosts = entries.some((e) => e.collection === "posts");
+const feed = hasPosts ? { title: `${SITE_TITLE}: #${tag}`, href: `/tags/${tag}/atom.xml` } : undefined;
 ---
 
-<BaseLayout title={`#${tag}`}>
+<BaseLayout title={`#${tag}`} feeds={feed ? [feed] : []}>
 	<h1>Tagged "{tag}"</h1>
 	<PostList entries={entries} />
-	<p class="center"><a href="/tags/">All tags</a></p>
+	<p class="center">
+		{
+			feed && (
+				<>
+					<a href={feed.href}>Subscribe to #{tag} posts</a> ·{" "}
+				</>
+			)
+		}
+		<a href="/tags/">All tags</a>
+	</p>
 </BaseLayout>
