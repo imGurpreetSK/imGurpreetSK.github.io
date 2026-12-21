@@ -1,6 +1,15 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
 import { title, subtitle } from "../settings/settings.json";
+
+// "writing" groups posts, TIL and musings; it reads as current on any of them or a tag page.
+const writing = [
+	{ href: "/posts/", label: "posts" },
+	{ href: "/til/", label: "til" },
+	{ href: "/musings/", label: "musings" },
+];
+const path = Astro.url.pathname;
+const writingActive = [...writing.map((w) => w.href), "/tags/"].some((p) => path.startsWith(p));
 ---
 
 <header>
@@ -13,9 +22,25 @@ import { title, subtitle } from "../settings/settings.json";
 </header>
 <nav class="full">
 	<HeaderLink href="/">home</HeaderLink>
-	<HeaderLink href="/posts/">posts</HeaderLink>
-	<HeaderLink href="/til/">til</HeaderLink>
-	<HeaderLink href="/musings/">musings</HeaderLink>
+	<div class="nav-group" data-nav-group>
+		<button
+			type="button"
+			class:list={["nav-group-button", { active: writingActive }]}
+			aria-expanded="false"
+			aria-controls="writing-menu"
+		>
+			writing<span class="caret" aria-hidden="true">▾</span>
+		</button>
+		<ul id="writing-menu" class="nav-menu">
+			{
+				writing.map((w) => (
+					<li>
+						<HeaderLink href={w.href}>{w.label}</HeaderLink>
+					</li>
+				))
+			}
+		</ul>
+	</div>
 	<HeaderLink href="/projects/">projects</HeaderLink>
 	<HeaderLink href="/now/">now</HeaderLink>
 	<!-- /about/ stays published but is left out of the menu. -->
@@ -30,10 +55,6 @@ import { title, subtitle } from "../settings/settings.json";
 	.site-title,
 	.site-subtitle {
 		text-align: center;
-	}
-	/* blahg caps the header at 350px, which wraps the title onto two lines. */
-	.header-frame {
-		max-width: none;
 	}
 	.site-title {
 		white-space: nowrap;
@@ -50,4 +71,93 @@ import { title, subtitle } from "../settings/settings.json";
 		font-size: 1.2em;
 		margin: 0.5em 0;
 	}
+
+	/* "writing" menu: opens on mouse hover, keyboard focus, or a tap/click. */
+	.nav-group {
+		position: relative;
+		display: inline-block;
+		margin-right: 12px;
+	}
+	.nav-group-button {
+		font: inherit;
+		color: inherit;
+		background: none;
+		border: 0;
+		padding: 0;
+		cursor: pointer;
+	}
+	.nav-group-button.active {
+		font-weight: bolder;
+		text-decoration: underline;
+		text-decoration-thickness: 0.3ex;
+		text-underline-offset: 0.3ex;
+	}
+	.caret {
+		font-size: 0.75em;
+		margin-left: 0.25em;
+	}
+	.nav-menu {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 10;
+		min-width: 8rem;
+		margin: 0;
+		padding: 0.35rem 0;
+		list-style: none;
+		text-align: left;
+		background: var(--white);
+		border: 1px solid var(--moretransblack);
+		border-radius: 6px;
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+	}
+	.nav-menu :global(a) {
+		display: block;
+		margin: 0;
+		padding: 0.35rem 0.9rem;
+	}
+	.nav-group[data-open] .nav-menu {
+		display: block;
+	}
+	@media (hover: hover) {
+		.nav-group:hover .nav-menu {
+			display: block;
+		}
+	}
+	@media (prefers-color-scheme: dark) {
+		.nav-menu {
+			background: var(--black);
+			border-color: var(--moretranswhite);
+		}
+	}
 </style>
+
+<script>
+	// Keyboard focus opens the menu; tap/click toggles it; Escape, a click
+	// outside, or tabbing away closes it. Mouse hover is handled in CSS.
+	for (const group of document.querySelectorAll<HTMLElement>("[data-nav-group]")) {
+		const button = group.querySelector<HTMLButtonElement>("button")!;
+		const setOpen = (open: boolean) => {
+			group.toggleAttribute("data-open", open);
+			button.setAttribute("aria-expanded", String(open));
+		};
+		button.addEventListener("click", () => setOpen(!group.hasAttribute("data-open")));
+		button.addEventListener("focus", () => {
+			if (button.matches(":focus-visible")) setOpen(true);
+		});
+		group.addEventListener("focusout", (e) => {
+			if (!group.contains(e.relatedTarget as Node | null)) setOpen(false);
+		});
+		group.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && group.hasAttribute("data-open")) {
+				setOpen(false);
+				button.focus();
+			}
+		});
+		document.addEventListener("click", (e) => {
+			if (!group.contains(e.target as Node)) setOpen(false);
+		});
+	}
+</script>
